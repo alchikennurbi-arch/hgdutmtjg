@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Job Listings</title>
+  </head>
+  <style>
+    .x {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 30px;
+      width: 30px;
+      color: white;
+      background-color: rgb(11, 211, 191);
+      padding: 10px;
+      background-color: rgb(11, 211, 191);
+    }
+    .x:hover {
+      background-color: rgb(21, 152, 132);
+    }
+    .first {
+      height: 30px;
+      color: rgb(11, 211, 191);
+      background-color: rgb(195, 253, 247);
+      border: none;
+      border-radius: 5px;
+    }
+    .second {
+      height: 30px;
+      color: rgb(11, 211, 191);
+      background-color: rgb(195, 253, 247);
+      border: none;
+      border-radius: 5px;
+    }
+    .first:hover {
+      background-color: rgb(21, 152, 132);
+      color: white;
+    }
+    .second:hover {
+      background-color: rgb(21, 152, 132);
+      color: white;
+    }
+    .products {
+      display: flex;
+      gap: 40px;
+      margin-top: 100px;
+      margin-left: 200px;
+      flex-direction: column;
+    }
+    .cards {
+      border-left: 5px solid rgb(11, 211, 191);
+      border-radius: 20px;
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 30px;
+      max-width: 1050px;
+      padding: 30px;
+      display: flex;
+      gap: 20px;
+      flex-direction: row;
+      box-shadow: 0px 0px 20px black;
+    }
+    .cards img {
+      width: 90px;
+      height: 90px;
+    }
+    .cards .head {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+    }
+    .cards .one {
+      display: flex;
+      align-items: start;
+      flex-direction: column;
+    }
+    .cards h2 {
+      margin-top: -10px;
+    }
+    .cards .des {
+      margin-top: -10px;
+    }
+    .cards .left {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      margin-left: 300px;
+    }
+  </style>
+  <body style="margin: 0; padding: 0">
+    <div class="container" style="margin: 0; padding: 0; height: auto">
+      <header style="background-color: rgb(11, 211, 191); height: 130px">
+        .
+      </header>
+      <div
+        class="titles"
+        style="
+          top: 100px;
+          left: 200px;
+          height: 90px;
+          position: absolute;
+          background-color: white;
+          box-shadow: 0px 2px 20px black;
+          padding-left: 20px;
+          padding-right: 30px;
+          display: flex;
+          flex-direction: row;
+          justify-content: space-around;
+          align-items: center;
+        "
+      >
+        <div style="display: flex; flex-direction: row; padding: 10px">
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              justify-content: center;
+              align-items: center;
+              padding: 20px;
+            "
+          >
+            <b
+              style="
+                padding: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 30px;
+                width: 100px;
+                color: rgb(11, 211, 191);
+                background-color: rgb(201, 255, 250);
+              "
+            >
+              <p>Fronted</p>
+            </b>
+            <b>
+              <p class="x">x</p>
+            </b>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              justify-content: center;
+              align-items: center;
+              padding: 20px;
+            "
+          >
+            <b
+              style="
+                padding: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 30px;
+                width: 100px;
+                color: rgb(11, 211, 191);
+                background-color: rgb(201, 255, 250);
+              "
+            >
+              <p>CSS</p>
+            </b>
+            <b>
+              <p class="x">x</p>
+            </b>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              justify-content: center;
+              align-items: center;
+              padding: 20px;
+            "
+          >
+            <b
+              style="
+                padding: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 30px;
+                width: 100px;
+                color: rgb(11, 211, 191);
+                background-color: rgb(201, 255, 250);
+              "
+            >
+              <p>JS</p>
+            </b>
+            <b>
+              <p class="x">x</p>
+            </b>
+          </div>
+        </div>
+        <div style="margin-left: 300px">
+          <button class="first">Click me</button>
+          <button class="second">Clear</button>
+        </div>
+      </div>
+      <div class="products"></div>
+    </div>
+    <script>
+      const first = document.querySelector(".first");
+      const second = document.querySelector(".second");
+      const products = document.querySelector(".products");
+
+      async function add() {
+        const promise = await fetch("./data.json");
+        const data = await promise.json();
+
+        products.innerHTML = "";
+
+        data.forEach((items) => {
+          const cards = document.createElement("div");
+          cards.classList.add("cards");
+          cards.innerHTML = `   <img src="${items.logo}" alt="" />
+          <div class= "one">
+        <div class="head">
+          <h3>${items.company}</h3>
+          <p>${items.new}</p>
+                  <p>${items.featured}</p>
+   
+        </div>
+
+        <h2>${items.position}</h2>
+        <p class="des">${items.postedAt} </p>
+        </div>
+        <div class="left">
+        <h4>${items.role}</h4>
+        <h4>${items.level}</h4>
+        <h4>${items.languages}</h4>
+        <h4>${items.tools}</h4>
+        </div>
+      
+          `;
+
+          products.appendChild(cards);
+        });
+      }
+      first.addEventListener("click", add);
+      second.addEventListener("click", () => {
+        products.innerHTML = "";
+      });
+    </script>
+  </body>
+</html>
